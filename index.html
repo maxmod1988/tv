@@ -3,59 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis Canales</title>
+  <title>Descargas TV</title>
   <style>
-    body {
-      background-color: #121212;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 20px;
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
     }
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 30px;
-      color: #e0e0e0;
-    }
-    .lista {
-      width: 100%;
-      max-width: 600px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    a {
-      display: block;
-      background-color: #1f1f1f;
+
+    body {
+      background-color: #0d1117;
       color: #ffffff;
-      text-decoration: none;
-      font-size: 1.8rem;
-      font-weight: bold;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-      border: 3px solid transparent;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      padding: 25px 40px;
     }
-    /* Resaltado fundamental para navegar con las flechas del control remoto */
-    a:focus, a:hover {
-      background-color: #2c2c2c;
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Títulos de categoría */
+    .categoria-titulo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #00e676;
+      text-transform: uppercase;
+      margin: 25px 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1f2937;
+    }
+
+    .categoria-titulo:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Cuadrícula compacta para pantallas TV */
+    .grid-apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    /* Tarjeta individual de cada App */
+    .app-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background-color: #161b22;
+      border: 3px solid #262c36;
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: #f0f6fc;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Resaltado para Control Remoto y Cursor de Downloader */
+    .app-card:focus,
+    .app-card:hover {
+      background-color: #1f2937;
       border-color: #00e676;
       outline: none;
-      transform: scale(1.02);
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(0, 230, 118, 0.35);
+    }
+
+    /* Contenedor del Logo */
+    .app-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      background-color: #0d1117;
+      flex-shrink: 0;
+      border: 1px solid #30363d;
+    }
+
+    /* Textos de la App */
+    .app-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .app-nombre {
+      font-size: 1.2rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-tag {
+      font-size: 0.8rem;
+      color: #8b949e;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .app-card:focus .app-tag,
+    .app-card:hover .app-tag {
+      color: #00e676;
     }
   </style>
 </head>
 <body>
 
-  <h1>TV EN VIVO</h1>
+  <div class="contenedor">
 
-  <div class="lista">
-    <a href="https://github.com/PRX1765/Rpo03-21xX6/releases/download/Aurix-TV/Aurix.3.1.apk">AURIX 3.1</a>
-    <a href="https://ejemplo.com/link2">TV 2</a>
-    <a href="https://ejemplo.com/link3">TV 3</a>
+    <!-- CATEGORÍA 1 -->
+    <h2 class="categoria-titulo">CANALES EN VIVO</h2>
+    <div class="grid-apps">
+
+      <!-- AURIX 3.1 (Ejemplo listo con logo y link) -->
+      <a class="app-card" href="https://github.com/PRX1765/Rpo03-21xX6/releases/download/Aurix-TV/Aurix.3.1.apk">
+        <img class="app-logo" src="https://i.postimg.cc/7hhXvpzq/aurix.jpg" alt="Aurix">
+        <div class="app-info">
+          <span class="app-nombre">AURIX 3.1</span>
+          <span class="app-tag">Descargar APK</span>
+        </div>
+      </a>
+
+      <!-- FUTURE 1.7 -->
+      <a class="app-card" href="https://ejemplo.com/future.apk">
+        <img class="app-logo" src="https://via.placeholder.com/100/1f2937/00e676?text=FT" alt="Future">
+        <div class="app-info">
+          <span class="app-nombre">FUTURE 1.7</span>
+          <span class="app-tag">Descargar APK</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- CATEGORÍA 2 -->
+    <h2 class="categoria-titulo">PELÍCULAS Y SERIES</h2>
+    <div class="grid-apps">
+
+      <!-- STELLATV -->
+      <a class="app-card" href="https://ejemplo.com/stellatv.apk">
+        <img class="app-logo" src="https://via.placeholder.com/100/1f2937/00e676?text=ST" alt="StellaTV">
+        <div class="app-info">
+          <span class="app-nombre">STELLATV</span>
+          <span class="app-tag">Descargar APK</span>
+        </div>
+      </a>
+
+      <!-- TELELATINO -->
+      <a class="app-card" href="https://ejemplo.com/telelatino.apk">
+        <img class="app-logo" src="https://via.placeholder.com/100/1f2937/00e676?text=TL" alt="TeleLatino">
+        <div class="app-info">
+          <span class="app-nombre">TELELATINO</span>
+          <span class="app-tag">Descargar APK</span>
+        </div>
+      </a>
+
+    </div>
+
   </div>
 
 </body>
