@@ -39,23 +39,24 @@
       margin-top: 0;
     }
 
-    /* Cuadrícula de 4 columnas por fila en TV */
+    /* Contenedor flexible con tarjetas uniformes */
     .grid-apps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      flex-wrap: wrap;
       gap: 14px;
     }
 
-    /* Tarjeta cuadrada compacta */
+    /* Tarjeta compacta de tamaño fijo igual para todas */
     .app-card {
+      width: 112px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       background-color: #161b22;
       border: 3px solid #262c36;
       border-radius: 14px;
-      padding: 5px 5px;
+      padding: 10px 8px;
       text-decoration: none;
       color: #f0f6fc;
       text-align: center;
@@ -79,26 +80,29 @@
       border-radius: 14px;
       object-fit: cover;
       background-color: #21262d;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border: 1px solid #30363d;
       display: block;
+      flex-shrink: 0;
     }
 
-    /* Nombre de la App */
+    /* Nombre de la App en hasta 2 líneas, centrado verticalmente */
     .app-nombre {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      min-height: 2.3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: normal;
+      word-break: break-word;
     }
 
     /* Responsivo para pantallas medianas y móviles */
     @media (max-width: 768px) {
       .grid-apps {
-        grid-template-columns: repeat(3, 1fr);
         gap: 12px;
       }
     }
@@ -108,12 +112,18 @@
         padding: 15px;
       }
       .grid-apps {
-        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+      }
+      .app-card {
+        width: 98px;
+        padding: 8px 6px;
       }
       .app-logo {
         width: 58px;
         height: 58px;
+      }
+      .app-nombre {
+        font-size: 0.88rem;
       }
     }
   </style>
@@ -163,6 +173,7 @@
       </a>
 
     </div>
+
     <!-- CATEGORÍA 3 -->
     <h2 class="categoria-titulo">OTROS...</h2>
     <div class="grid-apps">
@@ -171,6 +182,9 @@
         <img class="app-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original" referrerpolicy="no-referrer" alt="Aurix">
         <span class="app-nombre">YOUTUBE PREMIUM</span>
       </a>
+
+    </div>
+
   </div>
 
 </body>
